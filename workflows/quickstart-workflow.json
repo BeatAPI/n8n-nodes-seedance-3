@@ -1,0 +1,58 @@
+{
+  "name": "BeatAPI Seedance 3 Quickstart",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "generate",
+        "model": "seedance-2.5",
+        "prompt": "Golden-hour drone tracking shot over sunlit coastal cliffs with realistic ocean sound.",
+        "resolution": "720p",
+        "aspectRatio": "16:9",
+        "duration": 5,
+        "waitUntilDone": true
+      },
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "BeatAPI Seedance 3",
+      "type": "n8n-nodes-seedance-3.n8nnodesseedance3",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "beatApiApi": {
+          "id": "REPLACE_WITH_YOUR_BEATAPI_CREDENTIAL_ID",
+          "name": "BeatAPI API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "BeatAPI Seedance 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
