@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="n8n-nodes-seedance-3 by BeatAPI" width="100%" />
+</p>
+
 # n8n-nodes-seedance-3 — Seedance 3.0 / Seedance 3 n8n Community Node (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/n8n-nodes-seedance-3/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/n8n-nodes-seedance-3/actions/workflows/ci.yml)
@@ -22,7 +26,7 @@ flowchart LR
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=seedance-2.5"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -63,6 +67,21 @@ npm install /path/to/n8n-nodes-seedance-3
 ## Ready-to-Import n8n Workflow
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
+
+## Production Prompt & Workflow Cookbook (Seedance 2.5 / Seedance 3 Watchlist)
+
+Take advantage of ByteDance Seedance 2.5's **two-tier cost workflow** (`seedance-2.5-flash` drafts → `seedance-2.5` final renders) and **audio-only reference support**:
+
+### Recipe 1: Two-Stage Budget Workflow (Save ~38% During Storyboarding)
+1. Iterate camera blocking and pacing with `model: "seedance-2.5-flash"`, `resolution: "480p"` (**$0.0597/sec**, ~$0.48 per 8s test).
+2. Lock the winning seed and prompt, then promote to `model: "seedance-2.5"`, `resolution: "1080p"` or `"4K"` for final delivery.
+
+### Recipe 2: Audio-Driven Music / Voiceover Video (No Visual Ref Required)
+- Unlike models that reject audio-only references, live `seedance-2.5` allows `reference_audios` without an accompanying image or video:
+  > *"Cut kinetic neon street choreography and raindrop macro ripples in sync with the percussion transients in `@audio1`. Anamorphic 21:9 framing."*
+
+### Recipe 3: Same-Endpoint Edit & Extend for Long-Form Continuity
+- Use `task_type: "edit"` to relight or swap props in an existing take, or `task_type: "extend"` with `aspect_ratio: "adaptive"` to push a 10s hero shot up to a cohesive 20–30s sequence.
 
 ## Why Use BeatAPI for Seedance 3?
 
