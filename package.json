@@ -1,0 +1,48 @@
+{
+  "name": "n8n-nodes-seedance-3",
+  "version": "1.0.0",
+  "description": "n8n community node for Seedance 3 via BeatAPI (seedance-2.5): Seedance 3 watchlist integration running today on BeatAPI live Seedance 2.5 & 2.5 Flash (up to 4K, 30s, 50 omni refs, edit & extend).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "seedance-3",
+    "seedance-3-api",
+    "seedance-2-5",
+    "bytedance",
+    "ai-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "beatapi"
+  ],
+  "license": "MIT",
+  "homepage": "https://beatapi.io/seedance-2.5-api",
+  "author": {
+    "name": "BeatAPI",
+    "email": "support@beatapi.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-seedance-3.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/BeatApiSeedance3/BeatApiSeedance3.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.8.2"
+  }
+}
