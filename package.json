@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-seedance-3",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "n8n community node for Seedance 3 via BeatAPI (seedance-2.5): Seedance 3 watchlist integration running today on BeatAPI live Seedance 2.5 & 2.5 Flash (up to 4K, 30s, 50 omni refs, edit & extend).",
   "keywords": [
     "seedance-3",
@@ -55,5 +55,8 @@
     "@types/node": "^22.15.0",
     "n8n-workflow": "^1.82.0",
     "typescript": "^5.8.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

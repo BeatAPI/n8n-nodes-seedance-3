@@ -3,7 +3,7 @@ import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, INo
 export class BeatApiApi implements ICredentialType {
   name = 'beatApiApi';
   displayName = 'BeatAPI API';
-  documentationUrl = 'https://beatapi.io/dashboard/api-keys';
+  documentationUrl = 'https://beatapi.io/dashboard/apikeys';
 
   properties: INodeProperties[] = [
     {
@@ -13,7 +13,7 @@ export class BeatApiApi implements ICredentialType {
       typeOptions: { password: true },
       default: '',
       required: true,
-      description: 'Bearer API key from https://beatapi.io/dashboard/api-keys',
+      description: 'Bearer API key from https://beatapi.io/dashboard/apikeys',
     },
     {
       displayName: 'Gateway Base URL',

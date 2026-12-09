@@ -16,7 +16,7 @@ Automate **Seedance 3.0 / Seedance 3** (`seedance-2.5`) generation pipelines dir
 
 - **Live Model Page & Playground:** [beatapi.io/seedance-2.5-api](https://beatapi.io/seedance-2.5-api)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -59,12 +59,15 @@ npm install /path/to/n8n-nodes-seedance-3
 
 ## Credentials Setup
 
-1. Create a BeatAPI API key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys).
+1. Create a BeatAPI API key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys).
 2. In n8n, go to **Credentials → New Credential → BeatAPI API**.
 3. Paste your Bearer API key (Gateway Base URL defaults to `https://api.beatapi.io`).
 4. Click **Test** — n8n verifies the credential live against `GET /v1/usage`.
 
-## Ready-to-Import n8n Workflow
+## Ready-to-Import n8n Workflows
+
+- **Zero-Install Native HTTP Workflow (n8n Cloud & Self-Hosted):** Import [`workflows/seedance-3-native-http-workflow.json`](workflows/seedance-3-native-http-workflow.json) with standard **HTTP Bearer Auth** credentials and built-in retry/polling.
+- **Community Node Template:**
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
 
@@ -119,7 +122,7 @@ Take advantage of ByteDance Seedance 2.5's **two-tier cost workflow** (`seedance
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Verify resolution, aspect ratio, duration, and reference counts against the live model spec. |
@@ -148,6 +151,9 @@ Yes. Leave **Wait Until Completed** enabled to poll `GET /v1/tasks/{task_id}` re
 
 ## Related BeatAPI Projects
 
+- **Using Seedance 2.5 in Claude (MCP Guide):** [beatapi.io/blog/how-to-use-seedance-2-5-in-claude](https://beatapi.io/blog/how-to-use-seedance-2-5-in-claude)
+- **Seedance 2.5 n8n Video Automation Tutorial:** [beatapi.io/blog/seedance-2-5-n8n-video-automation](https://beatapi.io/blog/seedance-2-5-n8n-video-automation)
+- **Seedance 2.5 API Pricing & Guide:** [beatapi.io/blog/seedance-2-5-api-pricing](https://beatapi.io/blog/seedance-2-5-api-pricing) · [beatapi.io/blog/seedance-2-5-guide](https://beatapi.io/blog/seedance-2-5-guide)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/seedance-2.5-api](https://beatapi.io/seedance-2.5-api)
 - **Seedance 2.5 Flash API:** [beatapi.io/seedance-2.5-flash-api](https://beatapi.io/seedance-2.5-flash-api)
 - **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)
